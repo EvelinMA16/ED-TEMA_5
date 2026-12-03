@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="780.0" prefWidth="1150.0" style="-fx-background-color: #F5F1E8;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.evelinsystem.ordenamiento.controller.BurbujaController">
+
+    <top>
+        <HBox alignment="CENTER" style="-fx-padding: 18;                      -fx-background-color: #E9DFD0;">
+
+            <Label style="-fx-font-size: 25px;                           -fx-font-weight: bold;                           -fx-text-fill: #302D38;" text="MÉTODOS DE ORDENAMIENTO" />
+        </HBox>
+    </top>
+
+    <center>
+        <HBox spacing="12" style="-fx-padding: 15;">
+
+            <VBox minWidth="175" prefWidth="185" spacing="10" style="-fx-padding: 12;                          -fx-background-color: #EEE8DF;                          -fx-background-radius: 8;">
+
+                <Label alignment="CENTER" maxWidth="Infinity" style="-fx-font-weight: bold;" text="MÉTODOS INTERNOS" />
+
+                <Button maxWidth="Infinity" onAction="#ordenarBurbuja" prefHeight="42" style="-fx-background-color: #4787D5;                                -fx-text-fill: white;" text="BURBUJA" />
+
+                <Button maxWidth="Infinity" onAction="#ordenarQuickSort" prefHeight="42" style="-fx-background-color: #43A99A;                                -fx-text-fill: white;" text="QUICKSORT" />
+
+                <Button maxWidth="Infinity" onAction="#ordenarRadix" prefHeight="42" style="-fx-background-color: #A68ACB;                                -fx-text-fill: white;" text="RADIX " />
+
+                <Button maxWidth="Infinity" onAction="#ordenarShell" prefHeight="42" style="-fx-background-color: #E6A34D;                                -fx-text-fill: white;" text="SHELL SORT" />
+
+                <Separator />
+
+                <Label alignment="CENTER" maxWidth="Infinity" style="-fx-font-weight: bold;" text="MÉTODOS EXTERNOS" />
+
+                <Button maxWidth="Infinity" onAction="#ordenarIntercalacion" prefHeight="42" style="-fx-background-color: #4787D5;                                -fx-text-fill: white;" text="INTERCALACIÓN" />
+
+                <Button maxWidth="Infinity" onAction="#ordenarMezclaDirecta" prefHeight="42" style="-fx-background-color: #43A99A;                                -fx-text-fill: white;" text="MEZCLA DIRECTA" />
+
+                <Button maxWidth="Infinity" onAction="#ordenarMezclaNatural" prefHeight="42" style="-fx-background-color: #A68ACB;                                -fx-text-fill: white;" text="MEZCLA NATURAL" />
+
+            </VBox>
+
+            <AnchorPane style="-fx-background-color: #F8F5EF;                                -fx-background-radius: 8;" HBox.hgrow="ALWAYS">
+
+                <VBox spacing="12" AnchorPane.bottomAnchor="15" AnchorPane.leftAnchor="15" AnchorPane.rightAnchor="15" AnchorPane.topAnchor="15">
+
+                    <HBox spacing="12">
+
+                        <VBox spacing="7" HBox.hgrow="ALWAYS">
+
+                            <Label text="INGRESO MANUAL" />
+
+                            <HBox spacing="8">
+
+                                <TextField fx:id="txtDatos" promptText="Ingrese números..." HBox.hgrow="ALWAYS" />
+
+                                <Button onAction="#agregarManual" text="Agregar" />
+                            </HBox>
+
+                        </VBox>
+
+                        <VBox spacing="7" HBox.hgrow="ALWAYS">
+
+                            <Label text="INGRESO POR RANGO" />
+
+                            <HBox spacing="8">
+
+                                <ComboBox fx:id="cmbRango" maxWidth="Infinity" promptText="Seleccione rango" HBox.hgrow="ALWAYS" />
+
+                                <Button onAction="#agregarRango" text="Generar" />
+                            </HBox>
+
+                        </VBox>
+
+                    </HBox>
+
+                    <Label style="-fx-font-weight: bold;" text="NÚMEROS AGREGADOS" />
+
+                    <TextArea fx:id="txtNumerosAgregados" editable="false" prefHeight="132.0" prefWidth="666.0" wrapText="true" VBox.vgrow="ALWAYS" />
+
+                </VBox>
+
+            </AnchorPane>
+
+            <VBox minWidth="195" prefWidth="215" spacing="10" style="-fx-padding: 12;                          -fx-background-color: #EEE8DF;                          -fx-background-radius: 8;">
+
+                <Label style="-fx-font-weight: bold;" text="TIEMPO DE EJECUCIÓN" />
+
+                <Label fx:id="lblTiempo" alignment="CENTER" maxWidth="Infinity" style="-fx-font-size: 20px;                               -fx-font-weight: bold;                               -fx-text-fill: #4787D5;                               -fx-background-color: white;                               -fx-padding: 12;" text="0.000 ms" />
+
+                <Separator />
+
+                <Label style="-fx-font-weight: bold;" text="MENSAJES" />
+
+                <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="65" style="-fx-background-color: white;                               -fx-padding: 10;" text="Esperando selección de método..." wrapText="true" />
+
+                <Separator />
+
+                <Label style="-fx-font-weight: bold;" text="CANTIDAD DE DATOS" />
+
+                <Label fx:id="lblCantidad" alignment="CENTER" maxWidth="Infinity" style="-fx-font-size: 20px;                               -fx-font-weight: bold;                               -fx-background-color: white;                               -fx-padding: 12;" text="0" />
+
+                <Separator />
+
+                <Label style="-fx-font-weight: bold;" text="RESULTADO" />
+
+                <TextArea fx:id="txtResultado" editable="false" wrapText="true" VBox.vgrow="ALWAYS" />
+
+            </VBox>
+
+        </HBox>
+    </center>
+
+    <bottom>
+        <VBox spacing="8" style="-fx-padding: 12 15 15 15;                      -fx-background-color: #E9DFD0;">
+
+            <Label style="-fx-font-size: 14px;                           -fx-font-weight: bold;" text="PROCEDIMIENTO" />
+
+            <TextArea fx:id="txtProcedimiento" editable="false" prefHeight="135" wrapText="true" />
+
+            <HBox alignment="CENTER_RIGHT" spacing="12">
+
+                <Button onAction="#limpiarDatos" prefWidth="95" text="Limpiar" />
+
+                <Button onAction="#Onregresar" prefWidth="95" text="Regresar" />
+
+            </HBox>
+
+        </VBox>
+    </bottom>
+
+</BorderPane>
